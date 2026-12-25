@@ -1,10 +1,19 @@
-# Automated Sales Intelligence System
+# 🚀 Automated Sales Intelligence System
+
+![n8n](https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white)
+![Google Gemini](https://img.shields.io/badge/Google%20Gemini-4285F4?style=flat-square&logo=googlegemini&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css&logoColor=white)
+![Google Drive](https://img.shields.io/badge/Google%20Drive-34A853?style=flat-square&logo=googledrive&logoColor=white)
+![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=flat-square&logo=gmail&logoColor=white)
+![ETL Pipeline](https://img.shields.io/badge/ETL-Pipeline-334155?style=flat-square)
 
 An end-to-end automation project built with **n8n** that transforms raw sales data into reliable business insights, an AI-powered sales assistant, and automated email reports.
 
 The project combines **Data Engineering, Data Analytics, AI Agents, Business Intelligence, and Workflow Automation** in a modular system using synthetic sales data.
 
-## Project Objectives
+## 🎯 Project Objectives
 
 - Automate the ingestion and processing of sales CSV files.
 - Improve data quality through deduplication, standardization, and validation.
@@ -12,7 +21,7 @@ The project combines **Data Engineering, Data Analytics, AI Agents, Business Int
 - Enable natural-language analysis of sales and data quality.
 - Generate and deliver a visual sales report by email on a schedule.
 
-## System Architecture
+## 🏗️ System Architecture
 
 ```mermaid
 flowchart TD
@@ -30,7 +39,7 @@ flowchart TD
     J --> K[Gmail]
 ```
 
-## 1. Automated Data Pipeline
+## ⚙️ 1. Automated Data Pipeline
 
 The first workflow implements an ETL pipeline that detects new CSV files in Google Drive, processes the data, and stores the results in n8n Data Tables.
 
@@ -62,7 +71,7 @@ The first workflow implements an ETL pipeline that detects new CSV files in Goog
 
 Upsert operations help prevent duplicate transaction records within each table during reprocessing. The monitoring table uses Insert to preserve processing history.
 
-## 2. AI-Powered Sales Analyst
+## 🤖 2. AI-Powered Sales Analyst
 
 The second workflow uses a **Google Gemini-powered AI Agent** to analyze stored data through natural-language conversations.
 
@@ -88,7 +97,7 @@ Example questions:
 
 The agent uses data retrieval tools rather than relying solely on pretrained model knowledge. Revenue is distinguished from profit because the dataset does not contain product costs.
 
-## 3. Automated Email Dashboard
+## 📊 3. Automated Email Dashboard
 
 The third workflow retrieves the latest stored sales and error data, calculates performance indicators, generates an HTML/CSS report, and sends it through Gmail.
 
@@ -107,7 +116,7 @@ The third workflow retrieves the latest stored sales and error data, calculates 
 
 The reporting workflow generates a cumulative snapshot of all stored data, rather than a daily-only sales report. It does not require Gemini, which avoids unnecessary AI API usage.
 
-### Final Dashboard Preview
+### 📸 Final Dashboard Preview
 
 The report below was successfully received in Gmail on 22 December 2026. It presents the calculated KPIs, revenue by branch and product, data quality analysis, rejection reasons, and performance highlights.
 
@@ -115,7 +124,7 @@ The report below was successfully received in Gmail on 22 December 2026. It pres
 
 *Actual HTML email report, assembled from three screenshots of the same message. Only the report content is shown; the Gmail interface was cropped for privacy.*
 
-## Test Results
+## 📈 Test Results
 
 Two synthetic CSV datasets were used to test ingestion, validation, data storage, and retrieval of updated results by the AI Agent.
 
@@ -139,7 +148,7 @@ Two synthetic CSV datasets were used to test ingestion, validation, data storage
 
 The second upload was processed automatically, the AI Agent successfully retrieved the updated results, and the corresponding HTML sales report was delivered to Gmail. Acceptance and rejection rates are calculated after deduplication.
 
-## Technologies
+## 🛠️ Technologies & Tools
 
 | Technology | Role |
 | --- | --- |
@@ -151,30 +160,3 @@ The second upload was processed automatically, the AI Agent successfully retriev
 | HTML & CSS | Email report design |
 | Gmail | Report delivery |
 
-## Reproducing the Project
-
-To reproduce the system in your own n8n environment:
-
-1. Create the three Data Tables described above.
-2. Build the ingestion, AI Agent, and scheduled reporting workflows using the screenshots as references, or import the original workflow JSON exports when available.
-3. Configure your own Google Drive folder, Gemini API credentials, and Gmail connection.
-4. Test with synthetic CSV records containing `transaction_id`, `date`, `branch`, `product`, `quantity`, and `unit_price`.
-5. Verify the stored data, agent responses, and email delivery before activating scheduled workflows.
-
-Never commit API keys, OAuth tokens, private account details, or sensitive production data to a public repository.
-
-## Scope and Future Improvements
-
-This is a portfolio prototype tested with small, synthetic datasets. The provided documentation includes the workflow screenshots; original importable n8n JSON exports are not included in this documentation package.
-
-Potential improvements include:
-
-- Handling empty validation branches and logging failed executions.
-- Reconciling records that move between the rejected and valid tables after correction.
-- Adding automated data quality alerts and interactive analytics.
-- Introducing a dedicated SQL database for larger datasets.
-- Expanding testing, including recurring scheduled email delivery and AI output verification.
-
-## Learning Outcomes
-
-This project strengthened my practical understanding of ETL pipelines, data quality, processing monitoring, API integration, prompt engineering, LLM tool calling, conversational memory, business analytics, and automated reporting.
