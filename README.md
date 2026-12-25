@@ -66,7 +66,7 @@ Upsert operations help prevent duplicate transaction records within each table d
 
 The second workflow uses a **Google Gemini-powered AI Agent** to analyze stored data through natural-language conversations.
 
-![AI sales analyst with Gemini, conversational memory, and two data retrieval tools](ai-sales-analyst.png)
+![AI sales analyst with Gemini, conversational memory, and two data retrieval tools](images/ai-sales-analyst.png)
 
 *Actual n8n workflow execution showing access to 12 valid sales records and four rejected records.*
 
@@ -107,6 +107,14 @@ The third workflow retrieves the latest stored sales and error data, calculates 
 
 The reporting workflow generates a cumulative snapshot of all stored data, rather than a daily-only sales report. It does not require Gemini, which avoids unnecessary AI API usage.
 
+### Final Dashboard Preview
+
+The report below was successfully received in Gmail on 22 December 2026. It presents the calculated KPIs, revenue by branch and product, data quality analysis, rejection reasons, and performance highlights.
+
+![Actual sales performance dashboard received by email](images/sales-dashboard-preview.png)
+
+*Actual HTML email report, assembled from three screenshots of the same message. Only the report content is shown; the Gmail interface was cropped for privacy.*
+
 ## Test Results
 
 Two synthetic CSV datasets were used to test ingestion, validation, data storage, and retrieval of updated results by the AI Agent.
@@ -129,7 +137,7 @@ Two synthetic CSV datasets were used to test ingestion, validation, data storage
 | Riyadh | 4,250 |
 | **Total** | **28,150** |
 
-The second upload was processed automatically and the AI Agent successfully retrieved the updated results. Acceptance and rejection rates are calculated after deduplication.
+The second upload was processed automatically, the AI Agent successfully retrieved the updated results, and the corresponding HTML sales report was delivered to Gmail. Acceptance and rejection rates are calculated after deduplication.
 
 ## Technologies
 
@@ -165,7 +173,7 @@ Potential improvements include:
 - Reconciling records that move between the rejected and valid tables after correction.
 - Adding automated data quality alerts and interactive analytics.
 - Introducing a dedicated SQL database for larger datasets.
-- Expanding testing, including scheduled email delivery and AI output verification.
+- Expanding testing, including recurring scheduled email delivery and AI output verification.
 
 ## Learning Outcomes
 
