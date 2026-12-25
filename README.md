@@ -66,7 +66,7 @@ Upsert operations help prevent duplicate transaction records within each table d
 
 The second workflow uses a **Google Gemini-powered AI Agent** to analyze stored data through natural-language conversations.
 
-![AI sales analyst with Gemini, conversational memory, and two data retrieval tools](images/ai-sales-analyst.png)
+![AI sales analyst with Gemini, conversational memory, and two data retrieval tools](ai-sales-analyst.png)
 
 *Actual n8n workflow execution showing access to 12 valid sales records and four rejected records.*
 
