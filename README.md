@@ -118,11 +118,10 @@ The reporting workflow generates a cumulative snapshot of all stored data, rathe
 
 ### 📸 Final Dashboard Preview
 
-The report below was successfully received in Gmail on 22 December 2026. It presents the calculated KPIs, revenue by branch and product, data quality analysis, rejection reasons, and performance highlights.
+ It presents the calculated KPIs, revenue by branch and product, data quality analysis, rejection reasons, and performance highlights.
 
 ![Actual sales performance dashboard received by email](images/sales-dashboard-preview.png)
 
-*Actual HTML email report, assembled from three screenshots of the same message. Only the report content is shown; the Gmail interface was cropped for privacy.*
 
 ## 📈 Test Results
 
