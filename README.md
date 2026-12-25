@@ -11,7 +11,7 @@
 
 An end-to-end automation project built with **n8n** that transforms raw sales data into reliable business insights, an AI-powered sales assistant, and automated email reports.
 
-The project combines **Data Engineering, Data Analytics, AI Agents, Business Intelligence, and Workflow Automation** in a modular system using synthetic sales data.
+The project combines **Data Engineering, Data Analytics, AI Agents, Business Intelligence, and Workflow Automation** in a modular system using sales data.
 
 ## 🎯 Project Objectives
 
@@ -45,7 +45,6 @@ The first workflow implements an ETL pipeline that detects new CSV files in Goog
 
 ![Automated data pipeline showing ingestion, validation, storage, and monitoring](images/data-pipeline.png)
 
-*Actual n8n workflow execution: five incoming records were processed into three valid and two rejected records.*
 
 ### Processing stages
 
@@ -65,11 +64,10 @@ The first workflow implements an ETL pipeline that detects new CSV files in Goog
 
 | Table | Purpose |
 | --- | --- |
-| `salesclean` | Stores validated sales transactions and calculated revenue. |
+| `salesـclean` | Stores validated sales transactions and calculated revenue. |
 | `sales_errors` | Stores rejected transactions and their rejection reasons. |
 | `pipeline_logs` | Tracks file names, processing times, record counts, duplicate counts, rejection rates, and processing status. |
 
-Upsert operations help prevent duplicate transaction records within each table during reprocessing. The monitoring table uses Insert to preserve processing history.
 
 ## 🤖 2. AI-Powered Sales Analyst
 
@@ -77,7 +75,6 @@ The second workflow uses a **Google Gemini-powered AI Agent** to analyze stored 
 
 ![AI sales analyst with Gemini, conversational memory, and two data retrieval tools](images/ai-sales-analyst.png)
 
-*Actual n8n workflow execution showing access to 12 valid sales records and four rejected records.*
 
 ### Agent components
 
@@ -95,7 +92,6 @@ Example questions:
 - What percentage of records were rejected, and why?
 - Summarize sales performance and suggest improvements.
 
-The agent uses data retrieval tools rather than relying solely on pretrained model knowledge. Revenue is distinguished from profit because the dataset does not contain product costs.
 
 ## 📊 3. Automated Email Dashboard
 
@@ -103,7 +99,6 @@ The third workflow retrieves the latest stored sales and error data, calculates 
 
 ![Scheduled email reporting workflow showing parallel data retrieval, KPI calculation, HTML generation, and Gmail delivery](images/email-dashboard-workflow.png)
 
-*Actual n8n workflow execution showing 16 input records consolidated into one report and passed to the Gmail send node.*
 
 ### Key features
 
@@ -114,7 +109,6 @@ The third workflow retrieves the latest stored sales and error data, calculates 
 - Visual HTML/CSS email report generated from the current stored data.
 - Gmail integration for automated delivery.
 
-The reporting workflow generates a cumulative snapshot of all stored data, rather than a daily-only sales report. It does not require Gemini, which avoids unnecessary AI API usage.
 
 ### 📸 Final Dashboard Preview
 
@@ -125,7 +119,7 @@ The reporting workflow generates a cumulative snapshot of all stored data, rathe
 
 ## 📈 Test Results
 
-Two synthetic CSV datasets were used to test ingestion, validation, data storage, and retrieval of updated results by the AI Agent.
+Two CSV datasets were used to test ingestion, validation, data storage, and retrieval of updated results by the AI Agent.
 
 | Metric | Initial dataset | After second upload |
 | --- | ---: | ---: |
@@ -145,7 +139,7 @@ Two synthetic CSV datasets were used to test ingestion, validation, data storage
 | Riyadh | 4,250 |
 | **Total** | **28,150** |
 
-The second upload was processed automatically, the AI Agent successfully retrieved the updated results, and the corresponding HTML sales report was delivered to Gmail. Acceptance and rejection rates are calculated after deduplication.
+The second upload was processed automatically, the AI Agent successfully retrieved the updated results, and the corresponding HTML sales report was delivered to Gmail. 
 
 ## 🛠️ Technologies & Tools
 
